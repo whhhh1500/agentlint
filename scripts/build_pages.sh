@@ -15,7 +15,7 @@ done
 touch "$OUT/.nojekyll"   # serve .well-known/ and _headers as-is
 # refuse to publish anything that looks like a key
 # (fixtures/broken_peer carries a deliberate fake key containing "FAKE" for the SEC-01 check)
-if grep -rIhoE '(sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,})' "$OUT" | grep -v FAKE; then
+if grep -rIhoE '(sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|otk_v1_[A-Za-z0-9_]{20,})' "$OUT" | grep -v FAKE; then
   echo "possible secret found, aborting" >&2; exit 1
 fi
 echo "pages site written to $OUT"
