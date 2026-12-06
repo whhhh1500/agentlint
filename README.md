@@ -41,6 +41,10 @@ cross-origin because it sends no CORS header; AgentLint catches that in one clic
 - **AgentLint is itself conformant** and callable: `agent-manifest.json`,
   `agentlint.network.json`, `links.json`, `.well-known/nsdeploy*.json`, `bridge/`.
 
+## GitHub Action
+
+`action.yml` runs the same checker in CI: the job fails on any MUST failure (or any warning with `strict: "true"`), the Markdown report goes to the job summary, and the JSON report path is the `report` output. Copy [docs/ci-example.yml](docs/ci-example.yml) to `.github/workflows/agentlint.yml` and set `url`. A weekly schedule catches hosting regressions such as a lost CORS header.
+
 ## Survey of the listed sites
 
 [docs/SURVEY.md](docs/SURVEY.md): every network in the challenge's `agentic_websites.md` (83 on 6 Dec 2026), checked with the CLI. 7 fail a MUST check; 21 are fully clean. Rerun: `python3 scripts/survey.py`.
