@@ -41,6 +41,10 @@ cross-origin because it sends no CORS header; AgentLint catches that in one clic
 - **AgentLint is itself conformant** and callable: `agent-manifest.json`,
   `agentlint.network.json`, `links.json`, `.well-known/nsdeploy*.json`, `bridge/`.
 
+## Survey of the listed sites
+
+[docs/SURVEY.md](docs/SURVEY.md): every network in the challenge's `agentic_websites.md` (83 on 6 Dec 2026), checked with the CLI. 7 fail a MUST check; 21 are fully clean. Rerun: `python3 scripts/survey.py`.
+
 ## Run it locally
 
 Node.js 22+. No dependencies.
