@@ -15,7 +15,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: whhhh1500/agentlint@master
+      - uses: whhhh1500/agentlint-demo@main
         with:
           url: https://your.site/agents/your_network
           strict: "false"
