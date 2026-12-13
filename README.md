@@ -59,7 +59,7 @@ Node.js 22+. No dependencies.
 
 ```sh
 node scripts/serve_site.mjs . --port 8090      # http://127.0.0.1:8090/
-npm test                                       # 35 tests: checker + site actions + dialog + agents (scripted model)
+npm test                                       # 41 tests: checker + site actions + dialog + agents (scripted model) + board + PR comment
 sh scripts/smoke.sh                            # serves site + 2 demo peers on 3 origins and lints them
 ```
 
