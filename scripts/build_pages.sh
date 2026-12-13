@@ -6,7 +6,7 @@ OUT="${1:?usage: build_pages.sh <out_dir>}"
 cd "$(dirname "$0")/.."
 mkdir -p "$OUT"
 find "$OUT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-for p in index.html app.js site.js site-actions.js styles.css favicon.svg \
+for p in index.html app.js board.js site.js site-actions.js styles.css favicon.svg \
          agent-manifest.json agent-mcp.json agentlint.hocon agentlint.network.json \
          links.json directory.json _headers LICENSE README.md \
          .well-known bridge docs fixtures lint runtime spec; do

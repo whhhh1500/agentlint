@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Run the AgentLint CLI on every network listed in cognizant-ai-labs/agentic-web docs/agentic_websites.md
-and write docs/SURVEY.md (human summary) + docs/survey/survey.json (raw per-site results).
+and write docs/SURVEY.md (human summary) + docs/survey/survey.json (raw per-site results)
++ docs/survey/board.json (the snapshot the public conformance board on the site reads).
+
+The previous board.json is kept as the "previous" summary inside the new one, so the
+board can show what changed since the last run.
 
 Usage: python3 scripts/survey.py [--workers 4]
 Only public GET requests are made (the CLI's normal behaviour)."""
@@ -64,7 +68,33 @@ def main():
         else:
             L.append(f"| [{r['name']}]({r['url']}) | {r['score']} | {', '.join(r['must_fail']) or '—'} | {', '.join(r['should_fail']) or '—'} |")
     (ROOT / "docs" / "SURVEY.md").write_text("\n".join(L) + "\n")
+    write_board(res, rows, now, len(must), len(clean), len(ok), cnt)
     print(f"listed={len(rows)} ok={len(ok)} err={len(res)-len(ok)} must_fail={len(must)} clean={len(clean)} top={cnt.most_common(5)}")
+
+
+def summary_of(sites):
+    ok = [r for r in sites if "error" not in r]
+    return {"listed": len(sites), "ok": len(ok),
+            "must_fail": sum(1 for r in ok if r["must_fail"]),
+            "clean": sum(1 for r in ok if not r["must_fail"] and not r["should_fail"])}
+
+
+def write_board(res, rows, now, must, clean, ok, cnt):
+    path = OUT / "board.json"
+    previous = None
+    if path.exists():
+        old = json.loads(path.read_text())
+        if isinstance(old, dict) and old.get("sites"):
+            previous = {"generated": old.get("generated"), **summary_of(old["sites"])}
+    board = {
+        "generated": now,
+        "source": LIST_URL.replace("raw.githubusercontent.com", "github.com").replace("/main/", "/blob/main/"),
+        "summary": {"listed": len(rows), "ok": ok, "must_fail": must, "clean": clean},
+        "previous": previous,
+        "titles": dict(sorted(TITLES.items())),
+        "sites": res,
+    }
+    path.write_text(json.dumps(board, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
