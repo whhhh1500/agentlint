@@ -5,13 +5,15 @@ set -eu
 OUT="${1:?usage: build_pages.sh <out_dir>}"
 cd "$(dirname "$0")/.."
 mkdir -p "$OUT"
-find "$OUT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+# keep .github: the demo repo's scheduled board refresh workflow lives there
+find "$OUT" -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
 for p in index.html app.js board.js site.js site-actions.js styles.css favicon.svg \
          agent-manifest.json agent-mcp.json agentlint.hocon agentlint.network.json \
          links.json directory.json _headers LICENSE README.md \
-         .well-known bridge docs fixtures lint runtime spec; do
+         .well-known bridge cli docs fixtures lint runtime spec; do
   cp -R "$p" "$OUT/"
 done
+mkdir -p "$OUT/scripts" && cp scripts/survey.py "$OUT/scripts/"
 touch "$OUT/.nojekyll"   # serve .well-known/ and _headers as-is
 # refuse to publish anything that looks like a key
 # (fixtures/broken_peer carries a deliberate fake key containing "FAKE" for the SEC-01 check)
