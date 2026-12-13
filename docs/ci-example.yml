@@ -3,8 +3,14 @@ name: agentlint
 on:
   push:
     branches: [main]
+  pull_request:        # the report is posted as a PR comment
   schedule:
     - cron: "0 6 * * 1"   # weekly, catches CORS/hosting regressions
+
+permissions:
+  contents: read
+  pull-requests: write   # needed for the PR comment; drop it if you set comment: "false"
+
 jobs:
   lint:
     runs-on: ubuntu-latest
