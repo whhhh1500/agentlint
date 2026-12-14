@@ -3,15 +3,16 @@
 The text comes from `narration()` in `make_video.py`; edit it there, because each render rewrites this file.
 
 The challenge requires the entrant to narrate the video personally. Record each row as
-`seg01.wav` ... `seg08.wav` in one folder and run `NARRATION_DIR=<folder> python3 docs/demo/make_video.py`.
+`seg01.wav` ... `seg08.wav` in one folder and run `NARRATION_DIR=<folder> python3 docs/demo/make_video.py`,
+or record one take and split it with `docs/demo/recording/split_take.py` (see `docs/demo/recording/RECORDING_GUIDE.md`).
 
 | # | Narration |
 |---|---|
-| 1 | "Hi, this is AgentLint. Can other agents actually call your agentic website?" |
-| 2 | "Most mistakes are invisible from your own origin. I ran AgentLint on all 120 networks listed in the challenge repository. 12 fail a must-level check, and 88 of 120 have at least one failure or warning. A public board shows the results, refreshed daily." |
-| 3 | "On November 30, even the challenge's own widget scored 0 out of 100 from another origin: its manifest sent no CORS header. It has since been fixed and now scores 98 out of 100." |
-| 4 | "Here is the broken demo site, 64 out of 100 in the browser. Each row names the check, the spec section, and the exact fix: an include left in the HOCON, a front man that does not match, a leaked API key." |
-| 5 | "The same checker runs in Node for CI. AgentLint checks itself: 100 out of 100, 27 checks pass. The broken demo gets 68, with 4 must failures and 6 warnings, and exits with code 1. A GitHub Action posts the report on pull requests." |
-| 6 | "One checker module, 28 checks, shared by the page and the CLI. It reuses the reference runtime's own parser and validator, so a pass means the runtime will accept the network. AgentLint is itself an agentic website, with a two-agent network in the browser." |
+| 1 | "Hi, I'm Shuai, and I built AgentLint. Can other agents actually call your agentic website?" |
+| 2 | "Most mistakes are invisible from your own origin. I ran AgentLint on all 120 networks in the challenge list: 12 fail a must-level check, and 88 have at least one failure or warning. A public board shows the results, refreshed daily." |
+| 3 | "On November 30, even the challenge's own widget scored 0 from another origin: its manifest sent no CORS header. It has since been fixed and now scores 98." |
+| 4 | "Here is the broken demo site: 64 out of 100. Each row names the check, the spec section, and the exact fix, like a leaked API key." |
+| 5 | "The same checker runs in Node for CI. AgentLint checks itself: 100 out of 100. The broken demo gets 68 and exits with code 1. A GitHub Action posts the report on pull requests." |
+| 6 | "One checker module, 28 checks, shared by the page and the CLI. It reuses the reference runtime's own parser and validator, so a pass means the runtime will accept your network. AgentLint is itself an agentic website." |
 | 7 | "Ask AgentLint explains any failure with the spec text and can check another site, but only after you approve the destination. Your key stays in your browser." |
 | 8 | "To use it, open the site and paste your network URL, or run it in CI. It is open source under Apache 2.0. Thanks for watching." |
